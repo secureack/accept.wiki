@@ -5,5 +5,20 @@ Accept is a python based data ingest pipeline alternative to solutions such as F
 
 # Plugins
 
+## System
+
+### Inputs
+
+#### Syslog
+
+| Name | Deception | Default |
+| - | - | - |
+| bindAddress | Listening address | 127.0.0.1 |
+| bindPort | Listening port | 3000 |
+| maxActiveConnections | Maximum number of active connections | 1024 |
+
+### Processors
+
+### Outputs
 
 
