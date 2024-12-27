@@ -7,6 +7,8 @@ Pipeline processing is split into two parts both control by the main process. Th
 
 ![image](https://github.com/user-attachments/assets/9f015179-0f21-4916-ae4b-4f993f595d6d)
 
+Accept makes effective use of Python's single threaded architecture while still being capable of maximizing the machines performance allowing for both vertical scaling to handle pipeline performance and horizontal scaling for input performance.
+
 # Plugins
 
 ## System
