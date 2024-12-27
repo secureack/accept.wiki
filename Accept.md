@@ -11,6 +11,8 @@ Accept is a python based data ingest pipeline alternative to solutions such as F
 
 #### Syslog
 
+Creates a listening socket for which to receive TCP messages
+
 | Name | Deception | Default |
 | - | - | - |
 | bindAddress | Listening address | 127.0.0.1 |
