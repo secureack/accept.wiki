@@ -1,3 +1,11 @@
+Accept has two modes of operation, `accept` that is responsible for input to buffer and `process` that is responsible for flushing a complete buffer. `accept` will spawn `process` processes automatically so for normally operation you can ignore command line options for `process`.
+
+## Examples
+
+`python3 run.py accept --log_level INFO --config config.d/beats/filebeat.yaml --pipeline beats --flush_threads 2`
+
+`python3 rune.py process --config config.d/beats/filebeat.yam --cache 3c0cf9a6-a41f-451e-8c24-acba47576a9c.filebeat.beats.cach`
+
 ## Main
 
 ### Logging
