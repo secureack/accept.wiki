@@ -52,6 +52,8 @@ Default output config options
 
 Configuration is in YAML format made up of sections being of type `input:`, `processor:`, and `output:`. Each section takes properties related to the given plugin being executed. In addition there are several default properties as outlined above.
 
+There is no requirement for the config file to be in order and it is possible to reference any defined section at any point in the config.
+
 ```
 <input:|processor:|output:>
   id: <id>
@@ -59,6 +61,18 @@ Configuration is in YAML format made up of sections being of type `input:`, `pro
   ...
   next: []
 ```
+
+### Includes
+
+Additional files can be included in the config using `@include`
+
+`@include config.d/beats/agent.yaml`
+
+### Comments
+
+Lines can be commented using '#'
+
+`# this is a comment`
 
 ### Example
 
