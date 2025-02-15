@@ -1,6 +1,13 @@
 # What is Accept
 Accept is a python based data ingest pipeline alternative to solutions such as FluentD
 
+## Getting Started
+
+1. Clone / Download latest version
+2. Install requirements, requirements.txt from the root directory and any plugins that are going to be used that require additional Python packages
+3. Create your first config file
+4. Start accept `python3 run.py accept --config <config> --pipeline <name>`
+
 ## Design & Architecture
 
 Pipeline processing is split into two parts both control by the main process. The first part is responsible for managing inputs each of which run in a separate python thread and commits received data to a disk based buffer. After X time or X size the open buffer is committed to disk and a python multi-process thread is launched to process the data received through the configured pipeline which includes the processors and outputs.
@@ -9,7 +16,7 @@ Pipeline processing is split into two parts both control by the main process. Th
 
 Accept makes effective use of Python's single threaded architecture while still being capable of maximizing the machines performance allowing for both vertical scaling to handle pipeline performance and horizontal scaling for input performance.
 
-Although many of the processors, and outputs, require the event to be in json format accept itself does not implement any such requirement, this supports the pipeline simplicity whereby an event can be treated as any type making it easier to manipulate as it passes through the pipeline.    
+Although many of the processors, and outputs, require the event to be in json format accept itself does not implement any such requirement, this supports the pipeline simplicity whereby an event can be treated as any type making it easier to manipulate as it passes through the pipeline.
 
 ## Inputs, Processors, and Outputs
 
