@@ -53,6 +53,25 @@ processor:
   next: []
 ```
 
+### Rule
+
+Rule allows you to chain together multiple logic statements to reduce complexity within the config file, each rule is checked in order and if it matches that next statement is ran.
+
+```
+processor:
+  id: <id>
+  plugin: rule
+  rule1: if data[event][time] != None
+  next1: "next_id_1"
+  rule2: if getType(data[event][@timestamp]) == "float"
+  next2: "next_id_2"
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| rule[x] | If logic string rule | None |
+| next[x] | Next statement to run if logic passes | None |
+
 ### Logic
 
 Checks if the event passes a logic statement, if it does then the event continues to the next processors
@@ -68,6 +87,44 @@ processor:
 | Name | Deception | Default |
 | - | - | - |
 | logicString | If logic string to evaluate | None |
+
+### Set Time
+
+Modify the existing time value, by converting an input datetime into a given output format
+
+```
+processor:
+  id: <id>
+  plugin: setTime
+  field: time
+  inputFormat: "iso"
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| field | Event field to use for extracting the datetime | None |
+| outputField | The field to output the converted datetime into | @timestamp |
+| inputFormat | Datatime strp i.e. %Y-%m-%d or supports iso | epoch values for preset input formats | None |
+| outputFormat | Datetime strf i.e %Y-%m-%d, if None then defaults to iso | None |
+| regex | Extract using regex the datetime from the field | None |
+| regexGroup | When using regex this defines the group to pull the datetime string from | time |
+| suppressErrors | Enables/Disables error output when datetime fails to convert | True |
+
+### Whitelist
+
+Apply a whitelist to the event removing any fields that are not specified 
+
+```
+processor:
+  id: <id>
+  plugin: whitelist
+  whitelist: ["message.*","test.field"]
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| whitelist | List of keys to keep, supports .* | None |
 
 ## Functions
 
