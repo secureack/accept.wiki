@@ -8,6 +8,8 @@
 
 ## Outputs
 
+### Drop
+
 # System
 
 ## Inputs
@@ -15,6 +17,14 @@
 ### Syslog
 
 Creates a listening socket for which to receive TCP messages
+
+```
+input:
+  id: <id>
+  plugin: syslog
+  bindPort: 3000
+  bindAddress: 0.0.0.0
+```
 
 | Name | Deception | Default |
 | - | - | - |
@@ -33,6 +43,14 @@ Creates a listening socket for which to receive TCP messages
 ## Input
 
 Support for accepting input data filebeat, winlogbeat, metricbeat, and anyother beat agent that supports the lumberjack v2 protocol. Beats input includes options for enabling TLS, and mTLS.
+
+```
+input:
+  id: <id>
+  plugin: beats
+  bindPort: 3333
+  bindAddress: 0.0.0.0
+```
 
 | Name | Deception | Default |
 | - | - | - |
@@ -61,6 +79,15 @@ Enabled when sslCertificate, sslPrivateKey, and sslClientCertificate properties 
 ## Output
 
 Commits completed pipeline events to an external OpenSearch instance that is using A-Ops investigate. A-Ops investigate in conjunction with accept investigate automatically handles common issues associated with log management and OpenSearch strict typing.  
+
+```
+output:
+  id: <id>
+  plugin: investigate
+  url: https://localhost:9200
+  username: user
+  password: pass
+```
 
 | Name | Deception | Default |
 | - | - | - |
