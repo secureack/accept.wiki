@@ -17,17 +17,7 @@ class test(processor.processor):
     pass
 ```
 
-All section classes input|processor|output support a constructor __init__ that passes in any properties defined in the yaml config as kwargs
-
-```
-from classes import processor
-
-class test(processor.processor):
-    def __init__(self,**kwargs):
-        pass
-```
-
-Using the constructor you can require users to pass in values such as field that can then be later used.
+All section classes input|processor|output support a constructor __init__ that passes in any properties defined in the yaml config as kwargs. Using the constructor you can require users to pass in values such as field that can then be later used.
 
 ```
 from classes import processor
