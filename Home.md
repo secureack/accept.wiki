@@ -9,3 +9,97 @@ Pipeline processing is split into two parts both control by the main process. Th
 
 Accept makes effective use of Python's single threaded architecture while still being capable of maximizing the machines performance allowing for both vertical scaling to handle pipeline performance and horizontal scaling for input performance.
 
+## Inputs, Processors, and Outputs
+
+### Inputs
+
+Started by the main process `accept` inputs are the starting points for data ingestion, taking raw data feeds and committing them into disk buffers. Once a buffer is full the input spawns a new `process` process that executes the pipeline processing made up of processors and outputs.
+
+Default input config options
+
+| Name | Deception | Default |
+| - | - | - |
+| id | ID of the input | None |
+| log_level| Input log level | Global |
+| flush_interval | Time interval before an open buffer is closed and flushed | 60 |
+| flush_every | Number of events before an open buffer is closed and flushed | 1000000 |
+| next | List of IDs to process the event | None |
+
+### Processors
+
+Simply process events that are passed in and outputs the modifications to the event to the next processor or outputs
+
+Default process config options
+
+| Name | Deception | Default |
+| - | - | - |
+| id | ID of the input | None |
+| log_level| Input log level | Global |
+| next | List of IDs to process the event | None |
+
+### Outputs
+
+Final pipeline action to commit the final event value to an external output i.e. OpenSearch, MongoDB, S3
+
+Default output config options
+
+| Name | Deception | Default |
+| - | - | - |
+| id | ID of the input | None |
+| log_level| Input log level | Global |
+
+## Config
+
+Configuration is in YAML format made up of sections being of type `input:`, `processor:`, and `output:`. Each section takes properties related to the given plugin being executed. In addition there are several default properties as outlined above.
+
+```
+<input:|processor:|output:>
+  id: <id>
+  plugin: <plugin>
+  ...
+  next: []
+```
+
+### Example
+
+Inputs using filebeat, processes the event to normalize, and then outputs to stdout
+
+```
+input:
+  id: filebeat
+  name: beats
+  plugin: beats
+  bindPort: 3001
+  bindAddress: 0.0.0.0
+  flush_interval: 10
+  flush_every: 15000
+  next: ["loadJson"]
+
+processor:
+  id: loadJson
+  plugin: loadJson
+  next: ["agent"]
+
+processor:
+  id: "agent"
+  plugin: rename
+  rename: { "host.os.type" : "os", "host.os.version" : "os_version", "host.os.name" : "os_name", "host.architecture" : "os_architecture", "agent.version" : "agent_version", "agent.id" : "agent_id", "agent.type" : "agent_type", "host.ip" : "ip_list", "host.mac" : "mac_list" , "host.hostname" : "host", "log.file.path" : "log_file"}
+  next: ["agent.lower"]
+
+processor:
+  id: "agent.lower"
+  plugin: lowercase
+  fields: ["host"]
+  next: ["blacklist"]
+
+processor:
+  id: blacklist
+  plugin: blacklist
+  blacklist: ["log","input.*","host.*","@metadata.*","winlog.*","event.*","agent.*","system.*","message"]
+  next: ["stdout"]
+
+output:
+  id: stdout
+  plugin: stdout
+  name: stdout
+```
