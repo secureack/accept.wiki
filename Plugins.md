@@ -10,6 +10,14 @@
 
 ### Drop
 
+Drop event
+
+```
+output:
+  id: <id>
+  plugin: drop
+```
+
 # System
 
 ## Inputs
@@ -34,9 +42,46 @@ input:
 
 ## Processors
 
+### Copy
+
+Copies an event to prevent event contamination that occurs if you have processors that split into multiple next but you dont want each path to affect the event in the other. 
+
+```
+processor:
+  id: <id>
+  plugin: copy
+  next: []
+```
+
+### Logic
+
+Checks if the event passes a logic statement, if it does then the event continues to the next processors
+
+```
+processor:
+  id: <id>
+  plugin: logic
+  logicString: if data[event][test] == 1
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| logicString | If logic string to evaluate | None |
+
 ## Functions
 
 ## Outputs
+
+### STDOUT
+
+Prints the event to the processes stdout
+
+```
+output:
+  id: <id>
+  plugin: stdout
+```
 
 # Beats
 
