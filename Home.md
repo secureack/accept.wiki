@@ -3,12 +3,7 @@ Accept is a python based data ingest pipeline alternative to solutions such as F
 
 ## Getting Started
 
-1. Clone / Download latest version
-2. Install requirements, requirements.txt from the root directory and any plugins that are going to be used that require additional Python packages
-3. Create your first config file
-4. Start accept `python3 run.py accept --config <config> --pipeline <name>`
-
-[Full Setup Documentation](https://github.com/secureack/accept/wiki/Setup)
+[Setup Documentation](https://github.com/secureack/accept/wiki/Setup)
 
 ## Design & Architecture
 
