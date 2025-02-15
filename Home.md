@@ -8,6 +8,8 @@ Accept is a python based data ingest pipeline alternative to solutions such as F
 3. Create your first config file
 4. Start accept `python3 run.py accept --config <config> --pipeline <name>`
 
+[Full Setup Documentation](https://github.com/secureack/accept/wiki/Setup)
+
 ## Design & Architecture
 
 Pipeline processing is split into two parts both control by the main process. The first part is responsible for managing inputs each of which run in a separate python thread and commits received data to a disk based buffer. After X time or X size the open buffer is committed to disk and a python multi-process thread is launched to process the data received through the configured pipeline which includes the processors and outputs.
