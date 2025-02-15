@@ -9,24 +9,3 @@ Pipeline processing is split into two parts both control by the main process. Th
 
 Accept makes effective use of Python's single threaded architecture while still being capable of maximizing the machines performance allowing for both vertical scaling to handle pipeline performance and horizontal scaling for input performance.
 
-# Plugins
-
-## System
-
-### Inputs
-
-#### Syslog
-
-Creates a listening socket for which to receive TCP messages
-
-| Name | Deception | Default |
-| - | - | - |
-| bindAddress | Listening address | 127.0.0.1 |
-| bindPort | Listening port | 3000 |
-| maxActiveConnections | Maximum number of active connections | 1024 |
-
-### Processors
-
-### Outputs
-
-
