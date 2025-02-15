@@ -558,3 +558,29 @@ output:
 | maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
 | maxFlustSize | Maximum size in bytes of the events to bulk insert | 50000000 |
 | autoFlatten | When True will flatten nested json, if False nest json will be dropped | True |
+
+# OpenSearch
+
+## Output
+
+Commits completed pipeline events to an external OpenSearch instance. 
+
+```
+output:
+  id: <id>
+  plugin: opensearch
+  url: https://localhost:9200
+  username: user
+  password: pass
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| url | OpenSearch URL including port if required i.e `https://localhost:9200` | None |
+| index | Target OpenSearch index | None |
+| username | OpenSearch authentication username | None |
+| password | OpenSearch authentication password | None |
+| verify | Enable/Disable TLS verification | True |
+| timeout | Timeout in seconds for the bulk request | 30 |
+| maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
+| maxFlustSize | Maximum size in bytes of the events to bulk insert | 50000000 |
