@@ -556,7 +556,7 @@ output:
 | verify | Enable/Disable TLS verification | True |
 | timeout | Timeout in seconds for the bulk request | 30 |
 | maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
-| maxFlustSize | Maximum size in bytes of the events to bulk insert | 50000000 |
+| maxFlushSize | Maximum size in bytes of the events to bulk insert | 50000000 |
 | autoFlatten | When True will flatten nested json, if False nest json will be dropped | True |
 
 # OpenSearch
@@ -583,4 +583,4 @@ output:
 | verify | Enable/Disable TLS verification | True |
 | timeout | Timeout in seconds for the bulk request | 30 |
 | maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
-| maxFlustSize | Maximum size in bytes of the events to bulk insert | 50000000 |
+| maxFlushSize | Maximum size in bytes of the events to bulk insert | 50000000 |
