@@ -4,9 +4,13 @@ Accept has two modes of operation, `accept` that is responsible for input to buf
 
 `python3 run.py accept --log_level INFO --config config.d/beats/filebeat.yaml --pipeline beats --flush_threads 2`
 
-`python3 rune.py process --config config.d/beats/filebeat.yam --cache 3c0cf9a6-a41f-451e-8c24-acba47576a9c.filebeat.beats.cach`
+`python3 rune.py process --config config.d/beats/filebeat.yam --cache 3c0cf9a6-a41f-451e-8c24-acba47576a9c.filebeat.beats.cache`
+
+`python3 rune.py processor --config config.d/beats/filebeat.yam --id remove.fields --event "{ \"@timestamp\" : \"2024-01-04 12:15:12\", \"message\" : \"Some test message\" }"`
 
 ## Main
+
+Global options available
 
 ### Logging
 Output log level
@@ -28,6 +32,8 @@ Enable memory usage output
 `--debug_memory`
 
 ## Accept
+
+Main process that creates input pipeline, commits events to the buffer and then executes the pipeline processing once the buffer is full
 
 ### Pipeline
 Name of the pipeline being started
@@ -54,6 +60,8 @@ Maximum permitted flush memory allocation per thread in bytes, defaults to `1073
 
 ## Process
 
+Processes a pipelines completed buffer cache processing it to output, this is part of the secondary accept stage normally started by the accept main process
+
 ### Config
 Path to the pipeline config file to load
 
@@ -69,4 +77,26 @@ Optional flag to enable detailed output of each pipeline step
 
 `--pipeline_time`
 
+## Processor
 
+Processor testing, allowing you to simulate what the processor by id will do to a given event
+
+### ID
+ID of the processes within the config to pass the event into
+
+`--id <id>`
+
+### Config
+Path to the pipeline config file to load
+
+`--config <path>`
+
+### Event
+Event to use for testing
+
+`--event <event>`
+
+### Event as json
+Flag to enable the event provided in --event to be parsed into json before be passed into the processor
+
+`--event_json`
