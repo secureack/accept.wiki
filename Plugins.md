@@ -90,7 +90,7 @@ Advanced logic functionally is also supported for conditional injection:
 
 ### Load Json
 
-Loads a Json string
+Loads a Json string and automatically flattens it to dot notation field names
 
 ```
 processor:
@@ -98,6 +98,150 @@ processor:
   plugin: loadJson
   field: message
   next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| field | Field to load json from | None |
+| outputField | Field to output the json into | None |
+| singleQuoteSupport | Support loading json that has ' instead of " | False |
+| strict | Enable to disable strict mode i.e. if your json has \n then set this to False | True |
+| merge | If no outputField is provided merge the result fields into the current event | True |
+
+### Lowercase
+
+Lowercases a string
+
+```
+processor:
+  id: <id>
+  plugin: lowercase
+  fields: ["message","test"]
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| fields | List of fields | None |
+| suppressErrors | Suppresses any lowercase errors | True |
+
+### Match
+
+Matches a path based on regex rules, rules are matched in order
+
+```
+processor:
+  id: <id>
+  plugin: match
+  match1: .*
+  next1: <next_id>
+  default: <next_id>
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| match[x] | Regex match | None |
+| next[x] | Next section to go to if there is a match | None |
+| default | A default next if no matches are found | None |
+
+### Match and Extract
+
+Combined match and extract allowing you to match rules and extract the values in one processor, extractions are done based on named regex groups. As regex group do not support ., you can use __ to insert a . in the field name after extraction.
+
+```
+processor:
+  id: <id>
+  plugin: match
+  match1: (?P<test>.*)
+  next1: <next_id>
+  default: <next_id>
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| match[x] | Regex match | None |
+| next[x] | Next section to go to if there is a match | None |
+| default | A default next if no matches are found | None |
+| typecast | Enable/Disable typecasting of extracted fields | False |
+
+### Merge
+
+Merges a given field containing nested json into the main event
+
+```
+processor:
+  id: <id>
+  plugin: merge
+  field: message
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| field | Field containing json to merge | None |
+
+### Rename
+
+Rename fields
+
+```
+processor:
+  id: <id>
+  plugin: rename
+  rename: { "test" : "newName", "test2" : "new Name 2" }
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| rename | Key/Value pairs of field and new field name | None |
+| preserve | If True will keep the original field as well as the renamed one | False |
+
+Advanced logic functionally is also supported for conditional injection:
+
+`rename: { "field" : { "if 1 == 2" : "newName", "if 1 == 1" : "newName2", "default" : "newName3" } }`
+
+### Replace
+
+Replaces content of a string
+
+```
+processor:
+  id: <id>
+  plugin: replace
+  field: message
+  find: abc
+  value: cba
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| field | Field value to replace contents on | None |
+| find | Value to find | None |
+| value | Replacement value | None |
+
+### String Event
+
+Converts the event back into a string injecting a new @timestamp of now, or replaces a field that contains nested json with a string version of the json value.
+
+This functionality to useful if for example you have an event you dont know how to normalise but dont want to parse it as is, instead convert it to a string which will make the event contain @timestamp, and message, message will contain the current event value but as as string. You can then look at the event in the output system i.e. OpenSearch and then create a pipeline to normalize all while not losing events. 
+
+```
+processor:
+  id: <id>
+  plugin: stringEvent
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| field | If provided will replace that field into a string | None |
+
+### To Json
+
+Loads a string as json, but does not flatten it
+
+```
+processor:
+  id: <id>
+  plugin: toJson
 ```
 
 | Name | Deception | Default |
