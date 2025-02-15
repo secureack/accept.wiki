@@ -64,7 +64,7 @@ There is no requirement for the config file to be in order and it is possible to
 
 ### Includes
 
-Additional files can be included in the config using `@include`
+Additional files can be included in the config using `@include <path>`
 
 `@include config.d/beats/agent.yaml`
 
