@@ -1,10 +1,112 @@
-# Core
+ _Dot notation is only supported when nested JSON structured has been flatten_
 
-## Inputs
+# Core
 
 ## Processors
 
-## Functions
+### Blacklist
+
+Apply a blacklist to the event removing any listed fields.
+
+```
+processor:
+  id: <id>
+  plugin: blacklist
+  blacklist: ["message.*","test.field"]
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| blacklist| List of keys to remove, supports .* | None |
+
+### Decode
+
+Encodes and then decodes a string into a given decode format, this is usually used to strip escaping from what was nested JSON.
+
+```
+processor:
+  id: <id>
+  plugin: decode
+  decode: unicode_escape
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| decode | Decodes a string into this format | unicode_escape |
+
+### Extract
+
+Extracts using regex values from an event field
+
+```
+processor:
+  id: <id>
+  plugin: extract
+  field: message
+  regex: .*
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| field | Field to extract from | None |
+| outputField | Field to output the extracted groups into, when None will replace the event | None |
+| regex | Regex | None |
+| regexExtractGroup | Optional group that when selected will be the only value extracted | None |
+| merge | If enabled and no outputField then the extracted groups will be merged into the existing event | False |
+
+### Flatten
+
+Flatten a JSON event into dot notation fields
+
+```
+processor:
+  id: <id>
+  plugin: flatten
+  next: []
+```
+
+### Inject
+
+Inject fields into the event
+
+```
+processor:
+  id: <id>
+  plugin: inject
+  inject: { "field" : "value" }
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| inject | Key value pairs of field and values to inject into the event | None |
+
+Advanced logic functionally is also supported for conditional injection:
+
+`inject: { "field" : { "if 1 == 2" : "false", "if 1 == 1" : "true", "default" : "default value" } }`
+
+### Load Json
+
+Loads a Json string
+
+```
+processor:
+  id: <id>
+  plugin: loadJson
+  field: message
+  next: []
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| field | Field to load json from | None |
+| outputField | Field to output the json into | None |
+| singleQuoteSupport | Support loading json that has ' instead of " | False |
+| strict | Enable to disable strict mode i.e. if your json has \n then set this to False | True |
+| merge | If no outputField is provided merge the result fields into the current event | True |
 
 ## Outputs
 
