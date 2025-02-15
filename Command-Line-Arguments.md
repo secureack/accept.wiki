@@ -1,0 +1,45 @@
+## Main
+
+### Logging
+Output log level
+
+`--log_level <INFO|WARNING|ERROR|DEBUG>`
+
+### Cache
+Sets the disk buffer cache location, defaults to working directory `cache`
+
+`--cache_dir <path>`
+
+### Debug
+Disables frozen modules to support python debugging
+
+`--debug`
+
+Enable memory usage output
+
+`--debug_memory`
+
+## Accept
+
+### [REQUIRED] Pipeline
+Name of the pipeline being started
+
+`--pipeline <name>`
+
+### [REQUIRED] Config
+Path to the pipeline config file to load
+
+`--config <path>`
+
+### Buffer Flushing
+Length of time in seconds to keep the flush process running, defaults to `60`
+
+`--flush_timeout <timeout>` 
+
+Number of flush process threads to use, defaults to `5`
+
+`--flush_threads <threads>`
+
+Maximum permitted flush memory allocation per thread in bytes, defaults to `1073741824`
+
+`--flush_thread_max_memory <bytes>`
