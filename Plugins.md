@@ -20,6 +20,19 @@ processor:
 | - | - | - |
 | blacklist| List of keys to remove, supports .* | None |
 
+*Examples*
+```
+Event before: { "@timestamp" : "2025-01-01 12:00:00", "user" : "guest", "ip.address" : "127.0.0.1", "ip.port" : 80, "test" : 123 }
+
+processor:
+  ...
+  plugin: blacklist
+  blacklist: ["ip.*","test"]
+  ...
+
+Event after: { "@timestamp" : "2025-01-01 12:00:00", "user" : "guest" }
+```
+
 ### Decode
 
 Encodes and then decodes a string into a given decode format, this is usually used to strip escaping from what was nested JSON.
