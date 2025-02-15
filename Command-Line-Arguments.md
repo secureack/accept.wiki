@@ -21,12 +21,12 @@ Enable memory usage output
 
 ## Accept
 
-### [REQUIRED] Pipeline
+### Pipeline
 Name of the pipeline being started
 
 `--pipeline <name>`
 
-### [REQUIRED] Config
+### Config
 Path to the pipeline config file to load
 
 `--config <path>`
@@ -43,3 +43,22 @@ Number of flush process threads to use, defaults to `5`
 Maximum permitted flush memory allocation per thread in bytes, defaults to `1073741824`
 
 `--flush_thread_max_memory <bytes>`
+
+## Process
+
+### Config
+Path to the pipeline config file to load
+
+`--config <path>`
+
+### Cache
+Path to the cache file to flush
+
+`--cache <path>`
+
+### Pipeline Time
+Optional flag to enable detailed output of each pipeline step
+
+`--pipeline_time`
+
+
