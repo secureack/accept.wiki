@@ -9,6 +9,8 @@ Pipeline processing is split into two parts both control by the main process. Th
 
 Accept makes effective use of Python's single threaded architecture while still being capable of maximizing the machines performance allowing for both vertical scaling to handle pipeline performance and horizontal scaling for input performance.
 
+Although many of the processors, and outputs, require the event to be in json format accept itself does not implement any such requirement, this supports the pipeline simplicity whereby an event can be treated as any type making it easier to manipulate as it passes through the pipeline.    
+
 ## Inputs, Processors, and Outputs
 
 ### Inputs
