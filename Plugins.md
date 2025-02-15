@@ -4,6 +4,8 @@
 
 ## Processors
 
+## Functions
+
 ## Outputs
 
 # System
@@ -21,6 +23,8 @@ Creates a listening socket for which to receive TCP messages
 | maxActiveConnections | Maximum number of active connections | 1024 |
 
 ## Processors
+
+## Functions
 
 ## Outputs
 
