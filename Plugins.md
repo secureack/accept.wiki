@@ -62,21 +62,10 @@ Commits completed pipeline events to an external OpenSearch instance that is usi
 | - | - | - |
 | url | OpenSearch URL including port if required i.e `https://localhost:9200` | None |
 | index | Target OpenSearch index | None |
-| index |  | None |
-| index |  | None |
-| index |  | None |
-| index |  | None |
-
-
-
-
-| bindPort | Listening port | 3002 |
-| maxActiveConnections | Maximum number of active client connections | 1024 |
-| sslCertificate | Path to server certificate public key file | None |
-| sslPrivateKey | Path to server certificate private key file | None |
-| sslPrivateKeyPassword | Password to read encrypted private key if needed | None |
-| sslClientCertificate | Path to client certificate, when provided mTLS will be enabled  | None |
-| sslClientCertificateSubject | If provided enables an additional client certificate enforcement check of subject name matching the value given | None |
-| sslVersionMin | Minimum TLS version enabled | 1.2 |
-| sslVersionMax | Maximum TLS version enabled | 1.3 |
-| sslCiphers | Comma separated list of supported ciphers  | Default |
+| username | OpenSearch authentication username | None |
+| password | OpenSearch authentication password | None |
+| verify | Enable/Disable TLS verification | True |
+| timeout | Timeout in seconds for the bulk request | 30 |
+| maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
+| maxFlustSize | Maximum size in bytes of the events to bulk insert | 50000000 |
+| autoFlatten | When True will flatten nested json, if False nest json will be dropped | True |
