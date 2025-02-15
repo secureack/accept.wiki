@@ -22,7 +22,7 @@ processor:
 
 *Examples*
 ```
-Event before: { "@timestamp" : "2025-01-01 12:00:00", "user" : "guest", "ip.address" : "127.0.0.1", "ip.port" : 80, "test" : 123 }
+{ "@timestamp" : "2025-01-01 12:00:00", "user" : "guest", "ip.address" : "127.0.0.1", "ip.port" : 80, "test" : 123 }
 
 processor:
   ...
@@ -30,7 +30,7 @@ processor:
   blacklist: ["ip.*","test"]
   ...
 
-Event after: { "@timestamp" : "2025-01-01 12:00:00", "user" : "guest" }
+{ "@timestamp" : "2025-01-01 12:00:00", "user" : "guest" }
 ```
 
 ### Decode
@@ -48,6 +48,18 @@ processor:
 | Name | Deception | Default |
 | - | - | - |
 | decode | Decodes a string into this format | unicode_escape |
+
+*Examples*
+```
+{ "@timestamp" : "2025-01-01 12:00:00", "message" : "{ \\\"key\\\" : \\\"value\\\" }" }
+
+processor:
+  ...
+  plugin: decode
+  ...
+
+{ "@timestamp" : "2025-01-01 12:00:00", "message" : "{ \"key\" : \"value\" }" }
+```
 
 ### Extract
 
@@ -69,6 +81,21 @@ processor:
 | regex | Regex | None |
 | regexExtractGroup | Optional group that when selected will be the only value extracted | None |
 | merge | If enabled and no outputField then the extracted groups will be merged into the existing event | False |
+
+*Examples*
+```
+{ "@timestamp" : "2025-01-01 12:00:00", "message" : "2022-02-05 13:13:13 this is a test message" }
+
+processor:
+  ...
+  plugin: extract
+  field: message
+  regex "^(?P<time>\d+-\d+\d+ \d+:\d+:\d+) (?P<message>.*)
+  merge True
+  ...
+
+{ "@timestamp" : "2025-01-01 12:00:00", "time" : "2022-02-05 13:13:13" "message" : "this is a test message" }
+```
 
 ### Flatten
 
