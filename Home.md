@@ -48,6 +48,14 @@ Default output config options
 | id | ID of the input | None |
 | log_level| Input log level | Global |
 
+## Functions
+
+Where supported usually within field properties, functions can be used to manipulate fields prior to a processing
+
+`lower(data[event][message])`
+
+Functions should be used only when required as they increase processing overheads when compare to standard processors
+
 ## Config
 
 Configuration is in YAML format made up of sections being of type `input:`, `processor:`, and `output:`. Each section takes properties related to the given plugin being executed. In addition there are several default properties as outlined above.
