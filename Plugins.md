@@ -620,3 +620,22 @@ Enabled when both sslCertificate and sslPrivateKey properties are provided
 ### mTLS
 
 Enabled when sslCertificate, sslPrivateKey, and sslClientCertificate properties are provided. Optional sslClientCertificateSubject can be used to enforce subject name checking on the certificate presented by the client to the server.
+
+# UDP
+
+## Input
+
+Support for accepting input data via UDP
+
+```
+input:
+  id: <id>
+  plugin: udp
+  bindPort: 514
+  bindAddress: 0.0.0.0
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| bindAddress | Listening address | 127.0.0.1 |
+| bindPort | Listening port | 3002 |
