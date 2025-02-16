@@ -584,3 +584,39 @@ output:
 | timeout | Timeout in seconds for the bulk request | 30 |
 | maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
 | maxFlushSize | Maximum size in bytes of the events to bulk insert | 50000000 |
+
+# TCP
+
+## Input
+
+Support for accepting input data via a TCP socket i.e. syslog includes options for enabling TLS, and mTLS.
+
+```
+input:
+  id: <id>
+  plugin: tcp
+  bindPort: 514
+  bindAddress: 0.0.0.0
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| bindAddress | Listening address | 127.0.0.1 |
+| bindPort | Listening port | 3002 |
+| maxActiveConnections | Maximum number of active client connections | 1024 |
+| sslCertificate | Path to server certificate public key file | None |
+| sslPrivateKey | Path to server certificate private key file | None |
+| sslPrivateKeyPassword | Password to read encrypted private key if needed | None |
+| sslClientCertificate | Path to client certificate, when provided mTLS will be enabled  | None |
+| sslClientCertificateSubject | If provided enables an additional client certificate enforcement check of subject name matching the value given | None |
+| sslVersionMin | Minimum TLS version enabled | 1.2 |
+| sslVersionMax | Maximum TLS version enabled | 1.3 |
+| sslCiphers | Comma separated list of supported ciphers  | Default |
+
+### TLS 
+
+Enabled when both sslCertificate and sslPrivateKey properties are provided
+
+### mTLS
+
+Enabled when sslCertificate, sslPrivateKey, and sslClientCertificate properties are provided. Optional sslClientCertificateSubject can be used to enforce subject name checking on the certificate presented by the client to the server.
