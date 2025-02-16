@@ -399,6 +399,8 @@ processor:
 
 ## Functions
 
+Functions can normally be used in logic statements or field selectors.
+
 ```
 index(array,*args)
 listMatch(array, key, value, regex=False)
