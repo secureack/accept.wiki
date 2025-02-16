@@ -26,6 +26,7 @@ Default input config options
 | Name | Deception | Default |
 | - | - | - |
 | id | ID of the input | None |
+| name | Input name used to identify the input that created the buffer file | None |
 | log_level| Input log level | Global |
 | flush_interval | Time interval before an open buffer is closed and flushed | 60 |
 | flush_every | Number of events before an open buffer is closed and flushed | 1000000 |
