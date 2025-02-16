@@ -96,3 +96,9 @@ EOF
 systemctl daemon-reload
 systemctl enable accept
 ```
+
+## Scaling
+
+Main process is designed to minimise overheads by simply taking data sent and committing it to disk. Being single threaded the main process make use of a single CPU core, if the main process consistently sits at 100% usage then there is likely a CPU bottleneck. Apply horizontal scaling whereby multiple instances of the main process are placed behind a load balancer.
+
+Pipeline processes are again single threaded but are designed to maximize the available CPU core to flush the buffer as fast as possible. Monitoring of the pipeline process should be done by checking the duration vs flush interval, if the duration exceeds the flush interval then you will likely see an increase cache files building. Apply vertical scaling by increasing the number of flush_threads permitted, you may need to increase the number of CPUs on the given instance to prevent a CPU bottleneck.
