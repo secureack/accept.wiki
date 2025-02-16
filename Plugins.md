@@ -297,6 +297,17 @@ processor:
 | strict | Enable to disable strict mode i.e. if your json has \n then set this to False | True |
 | merge | If no outputField is provided merge the result fields into the current event | True |
 
+### UnFlatten
+
+UnFlatten a JSON event with dot notation fields back into nested json structure
+
+```
+processor:
+  id: <id>
+  plugin: unflatten
+  next: []
+```
+
 ## Outputs
 
 ### Drop
