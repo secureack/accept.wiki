@@ -92,6 +92,7 @@ processor:
   field: message
   regex "^(?P<time>\d+-\d+\d+ \d+:\d+:\d+) (?P<message>.*)
   merge True
+  next: []
   ...
 
 { "@timestamp" : "2025-01-01 12:00:00", "time" : "2022-02-05 13:13:13" "message" : "this is a test message" }
@@ -213,6 +214,7 @@ processor:
   id: <id>
   plugin: merge
   field: message
+  next: []
 ```
 
 | Name | Deception | Default |
@@ -228,6 +230,7 @@ processor:
   id: <id>
   plugin: rename
   rename: { "test" : "newName", "test2" : "new Name 2" }
+  next: []
 ```
 
 | Name | Deception | Default |
@@ -250,6 +253,7 @@ processor:
   field: message
   find: abc
   value: cba
+  next: []
 ```
 
 | Name | Deception | Default |
@@ -282,6 +286,7 @@ Loads a string as json, but does not flatten it
 processor:
   id: <id>
   plugin: toJson
+  next: []
 ```
 
 | Name | Deception | Default |
@@ -305,26 +310,6 @@ output:
 ```
 
 # System
-
-## Inputs
-
-### Syslog
-
-Creates a listening socket for which to receive TCP messages
-
-```
-input:
-  id: <id>
-  plugin: syslog
-  bindPort: 3000
-  bindAddress: 0.0.0.0
-```
-
-| Name | Deception | Default |
-| - | - | - |
-| bindAddress | Listening address | 127.0.0.1 |
-| bindPort | Listening port | 3000 |
-| maxActiveConnections | Maximum number of active connections | 1024 |
 
 ## Processors
 
@@ -508,6 +493,7 @@ input:
   plugin: beats
   bindPort: 3333
   bindAddress: 0.0.0.0
+  next: []
 ```
 
 | Name | Deception | Default |
@@ -597,6 +583,7 @@ input:
   plugin: tcp
   bindPort: 514
   bindAddress: 0.0.0.0
+  next: []
 ```
 
 | Name | Deception | Default |
@@ -633,6 +620,7 @@ input:
   plugin: udp
   bindPort: 514
   bindAddress: 0.0.0.0
+  next: []
 ```
 
 | Name | Deception | Default |
