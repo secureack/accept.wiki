@@ -1,6 +1,50 @@
-# v1.0
+# v1.0 - stable
 
 Setup steps were created for Ubuntu 22.04, some commands may vary on alternative distributions
+
+## Recommendations
+
+For installs not using service increase maximum number of file descriptions
+```
+edit /etc/security/limits.conf
+
+----------------------------
+root soft nofile 65536
+root hard nofile 65536
+* soft nofile 65536
+* hard nofile 65536
+----------------------------
+
+reboot - to apply changes
+```
+
+For installs using service include `LimitNOFILE` option in the service file
+
+High volume environments require adjustment to optimize network performance
+```
+edit /etc/sysctl.conf
+
+----------------------------
+net.core.somaxconn = 1024
+net.core.netdev_max_backlog = 5000
+net.core.rmem_max = 16777216
+net.core.wmem_max = 16777216
+net.ipv4.tcp_wmem = 4096 12582912 16777216
+net.ipv4.tcp_rmem = 4096 12582912 16777216
+net.ipv4.tcp_max_syn_backlog = 8096
+net.ipv4.tcp_slow_start_after_idle = 0
+net.ipv4.tcp_tw_reuse = 1
+net.ipv4.ip_local_port_range = 10240 65535
+# If forward uses port 24224, reserve that port number for use as an ephemeral port.
+# If another port, e.g., monitor_agent uses port 24220, add a comma-separated list of port numbers.
+# net.ipv4.ip_local_reserved_ports = 24220,24224
+net.ipv4.ip_local_reserved_ports = 24224
+----------------------------
+
+sysctl -p - to apply changes
+```
+
+
 
 ## Step 1 - Install
 
@@ -42,6 +86,7 @@ Description=accept
 Type=simple
 User=accept
 Group=accept
+LimitNOFILE=65536
 WorkingDirectory=$DIR
 ExecStart=/usr/bin/python3 $DIR/run.py accept --config <config> --pipeline <pipeline>
 
