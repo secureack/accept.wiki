@@ -53,6 +53,7 @@ sudo apt-get install python3 python3-pip python3-venv
 wget https://github.com/secureack/accept/archive/refs/tags/v1.0.tar.gz
 tar -xvf accept-1.0.tar.gz
 cd accept-1.0
+mkdir cache
 python3 -m venv .venv
 source .venv/bin/activate
 pip3 install -r requirements.txt
