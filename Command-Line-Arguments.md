@@ -6,8 +6,6 @@ Accept has two modes of operation, `accept` that is responsible for input to buf
 
 `python3 run.py process --config config.d/beats/filebeat.yam --cache 3c0cf9a6-a41f-451e-8c24-acba47576a9c.filebeat.beats.cache`
 
-`python3 run.py processor --config config.d/beats/filebeat.yam --id remove.fields --event "{ \"@timestamp\" : \"2024-01-04 12:15:12\", \"message\" : \"Some test message\" }"`
-
 ## Main
 
 Global options available
@@ -76,27 +74,3 @@ Path to the cache file to flush
 Optional flag to enable detailed output of each pipeline step
 
 `--pipeline_time`
-
-## Processor
-
-Processor testing, allowing you to simulate what the processor by id will do to a given event
-
-### ID
-ID of the processes within the config to pass the event into
-
-`--id <id>`
-
-### Config
-Path to the pipeline config file to load
-
-`--config <path>`
-
-### Event
-Event to use for testing
-
-`--event <event>`
-
-### Event as json
-Flag to enable the event provided in --event to be parsed into json before be passed into the processor
-
-`--event_json`
