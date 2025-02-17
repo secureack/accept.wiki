@@ -88,7 +88,7 @@ User=accept
 Group=accept
 LimitNOFILE=65536
 WorkingDirectory=$DIR
-ExecStart=/usr/bin/python3 $DIR/run.py accept --config <config> --pipeline <pipeline>
+ExecStart=$DIR/.venv/bin/python3 $DIR/run.py accept --config <config> --pipeline <pipeline>
 
 [Install]
 WantedBy=multi-user.target
