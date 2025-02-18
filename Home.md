@@ -140,5 +140,5 @@ output:
 
 ## Pipeline Event Structure and Types
 
-Although accept does not enforce structure or types although all events start life as strings loaded from the buffer line by line. Most output sources given the unstructured nature of logs are likely to require events in json format. Furthermore, most of the included plugins were designed to work with json event data and fields. It is recommended to convert your event into json as the first part of your pipeline, then manipulate and normalize the event in json format before converting the json into its final required output type normally this will be json and therefore no converting will be required.
+Although accept does not enforce structure or types all events start life as strings loaded from the buffer line by line. Most output sources given the unstructured nature of logs are likely to require events in json format. Furthermore, most of the included plugins were designed to work with json event data and fields. It is recommended to convert your event into json as the first part of your pipeline, then manipulate and normalize the event in json format before converting the json into its final required output type normally this will be json and therefore no converting will be required.
 
