@@ -1,4 +1,4 @@
-# Setup
+# Version 1.1
 
 Setup steps were created for Ubuntu 22.04, some commands may vary on alternative distributions
 
