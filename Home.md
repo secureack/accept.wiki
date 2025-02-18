@@ -54,6 +54,7 @@ Default output config options
 | - | - | - |
 | id | ID of the input | None |
 | log_level| Input log level | Global |
+| trace | Output CLI event path to this point | False |
 
 ## Functions
 
