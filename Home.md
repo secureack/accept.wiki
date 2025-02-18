@@ -88,6 +88,8 @@ Additional files can be included in the config using `@include <path>`
 
 `@include config.d/beats/agent.yaml`
 
+Includes can be placed at any indentation level within the config to enable common properties to be included in addition to complete sections of the pipeline
+
 ### Comments
 
 Lines can be commented using '#'
