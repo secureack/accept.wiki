@@ -1,4 +1,4 @@
-# v1.0 - stable
+# Setup
 
 Setup steps were created for Ubuntu 22.04, some commands may vary on alternative distributions
 
@@ -50,7 +50,7 @@ sysctl -p - to apply changes
 
 ```
 sudo apt-get install python3 python3-pip python3-venv
-wget https://github.com/secureack/accept/archive/refs/tags/v1.0.tar.gz
+wget https://github.com/secureack/accept/archive/refs/tags/v1.1.tar.gz
 tar -xvf accept-1.0.tar.gz
 cd accept-1.0
 mkdir cache
