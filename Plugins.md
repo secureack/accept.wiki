@@ -11,7 +11,7 @@ Apply a blacklist to the event removing any listed fields.
 ```
 processor:
   id: <id>
-  plugin: blacklist
+  type: blacklist
   blacklist: ["message.*","test.field"]
   next: []
 ```
@@ -26,7 +26,7 @@ processor:
 
 processor:
   ...
-  plugin: blacklist
+  type: blacklist
   blacklist: ["ip.*","test"]
   ...
 
@@ -40,7 +40,7 @@ Encodes and then decodes a string into a given decode format, this is usually us
 ```
 processor:
   id: <id>
-  plugin: decode
+  type: decode
   decode: unicode_escape
   next: []
 ```
@@ -55,7 +55,7 @@ processor:
 
 processor:
   ...
-  plugin: decode
+  type: decode
   ...
 
 { "@timestamp" : "2025-01-01 12:00:00", "message" : "{ \"key\" : \"value\" }" }
@@ -68,7 +68,7 @@ Extracts using regex values from an event field
 ```
 processor:
   id: <id>
-  plugin: extract
+  type: extract
   field: message
   regex: .*
   next: []
@@ -88,7 +88,7 @@ processor:
 
 processor:
   ...
-  plugin: extract
+  type: extract
   field: message
   regex "^(?P<time>\d+-\d+\d+ \d+:\d+:\d+) (?P<message>.*)
   merge True
@@ -105,7 +105,7 @@ Flatten a JSON event into dot notation fields
 ```
 processor:
   id: <id>
-  plugin: flatten
+  type: flatten
   next: []
 ```
 
@@ -116,7 +116,7 @@ Inject fields into the event
 ```
 processor:
   id: <id>
-  plugin: inject
+  type: inject
   inject: { "field" : "value" }
   next: []
 ```
@@ -136,7 +136,7 @@ Loads a Json string and automatically flattens it to dot notation field names
 ```
 processor:
   id: <id>
-  plugin: loadJson
+  type: loadJson
   field: message
   next: []
 ```
@@ -156,7 +156,7 @@ Lowercases a string
 ```
 processor:
   id: <id>
-  plugin: lowercase
+  type: lowercase
   fields: ["message","test"]
   next: []
 ```
@@ -173,7 +173,7 @@ Matches a path based on regex rules, rules are matched in order
 ```
 processor:
   id: <id>
-  plugin: match
+  type: match
   match1: .*
   next1: <next_id>
   default: <next_id>
@@ -192,7 +192,7 @@ Combined match and extract allowing you to match rules and extract the values in
 ```
 processor:
   id: <id>
-  plugin: match
+  type: match
   match1: (?P<test>.*)
   next1: <next_id>
   default: <next_id>
@@ -212,7 +212,7 @@ Merges a given field containing nested json into the main event
 ```
 processor:
   id: <id>
-  plugin: merge
+  type: merge
   field: message
   next: []
 ```
@@ -228,7 +228,7 @@ Rename fields
 ```
 processor:
   id: <id>
-  plugin: rename
+  type: rename
   rename: { "test" : "newName", "test2" : "new Name 2" }
   next: []
 ```
@@ -249,7 +249,7 @@ Replaces content of a string
 ```
 processor:
   id: <id>
-  plugin: replace
+  type: replace
   field: message
   find: abc
   value: cba
@@ -271,7 +271,7 @@ This functionality to useful if for example you have an event you dont know how 
 ```
 processor:
   id: <id>
-  plugin: stringEvent
+  type: stringEvent
 ```
 
 | Name | Deception | Default |
@@ -285,7 +285,7 @@ Loads a string as json, but does not flatten it
 ```
 processor:
   id: <id>
-  plugin: toJson
+  type: toJson
   next: []
 ```
 
@@ -304,7 +304,7 @@ UnFlatten a JSON event with dot notation fields back into nested json structure
 ```
 processor:
   id: <id>
-  plugin: unflatten
+  type: unflatten
   next: []
 ```
 
@@ -317,7 +317,7 @@ Drop event
 ```
 output:
   id: <id>
-  plugin: drop
+  type: drop
 ```
 
 # System
@@ -331,7 +331,7 @@ Copies an event to prevent event contamination that occurs if you have processor
 ```
 processor:
   id: <id>
-  plugin: copy
+  type: copy
   next: []
 ```
 
@@ -342,7 +342,7 @@ Rule allows you to chain together multiple logic statements to reduce complexity
 ```
 processor:
   id: <id>
-  plugin: rule
+  type: rule
   rule1: if data[event][time] != None
   next1: "next_id_1"
   rule2: if getType(data[event][@timestamp]) == "float"
@@ -361,7 +361,7 @@ Checks if the event passes a logic statement, if it does then the event continue
 ```
 processor:
   id: <id>
-  plugin: logic
+  type: logic
   logicString: if data[event][test] == 1
   next: []
 ```
@@ -377,7 +377,7 @@ Modify the existing time value, by converting an input datetime into a given out
 ```
 processor:
   id: <id>
-  plugin: setTime
+  type: setTime
   field: time
   inputFormat: "iso"
   next: []
@@ -400,7 +400,7 @@ Apply a whitelist to the event removing any fields that are not specified
 ```
 processor:
   id: <id>
-  plugin: whitelist
+  type: whitelist
   whitelist: ["message.*","test.field"]
 ```
 
@@ -491,7 +491,7 @@ Prints the event to the processes stdout
 ```
 output:
   id: <id>
-  plugin: stdout
+  type: stdout
 ```
 
 # Beats
@@ -503,7 +503,7 @@ Support for accepting input data filebeat, winlogbeat, metricbeat, and anyother 
 ```
 input:
   id: <id>
-  plugin: beats
+  type: beats
   bindPort: 3333
   bindAddress: 0.0.0.0
   next: []
@@ -540,7 +540,7 @@ Commits completed pipeline events to an external OpenSearch instance that is usi
 ```
 output:
   id: <id>
-  plugin: investigate
+  type: investigate
   url: https://localhost:9200
   username: user
   password: pass
@@ -567,7 +567,7 @@ Commits completed pipeline events to an external OpenSearch instance.
 ```
 output:
   id: <id>
-  plugin: opensearch
+  type: opensearch
   url: https://localhost:9200
   username: user
   password: pass
@@ -593,7 +593,7 @@ Support for accepting input data via a TCP socket i.e. syslog includes options f
 ```
 input:
   id: <id>
-  plugin: tcp
+  type: tcp
   bindPort: 514
   bindAddress: 0.0.0.0
   next: []
@@ -630,7 +630,7 @@ Support for accepting input data via UDP
 ```
 input:
   id: <id>
-  plugin: udp
+  type: udp
   bindPort: 514
   bindAddress: 0.0.0.0
   next: []

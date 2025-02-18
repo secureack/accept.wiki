@@ -65,14 +65,14 @@ Functions should be used only when required as they increase processing overhead
 
 ## Config
 
-Configuration is in YAML format made up of sections being of type `input:`, `processor:`, and `output:`. Each section takes properties related to the given plugin being executed. In addition there are several default properties as outlined above.
+Configuration is in YAML format made up of sections being of type `input:`, `processor:`, and `output:`. Each section takes properties related to the given type being executed. In addition there are several default properties as outlined above.
 
 There is no requirement for the config file to be in order and it is possible to reference any defined section at any point in the config.
 
 ```
 <input:|processor:|output:>
   id: <id>
-  plugin: <plugin>
+  type: <type>
   ...
   next: []
 ```
@@ -97,7 +97,7 @@ Inputs using filebeat, processes the event to normalize, and then outputs to std
 input:
   id: filebeat
   name: beats
-  plugin: beats
+  type: beats
   bindPort: 3001
   bindAddress: 0.0.0.0
   flush_interval: 10
@@ -106,30 +106,30 @@ input:
 
 processor:
   id: loadJson
-  plugin: loadJson
+  type: loadJson
   next: ["agent"]
 
 processor:
   id: "agent"
-  plugin: rename
+  type: rename
   rename: { "host.os.type" : "os", "host.os.version" : "os_version", "host.os.name" : "os_name", "host.architecture" : "os_architecture", "agent.version" : "agent_version", "agent.id" : "agent_id", "agent.type" : "agent_type", "host.ip" : "ip_list", "host.mac" : "mac_list" , "host.hostname" : "host", "log.file.path" : "log_file"}
   next: ["agent.lower"]
 
 processor:
   id: "agent.lower"
-  plugin: lowercase
+  type: lowercase
   fields: ["host"]
   next: ["blacklist"]
 
 processor:
   id: blacklist
-  plugin: blacklist
+  type: blacklist
   blacklist: ["log","input.*","host.*","@metadata.*","winlog.*","event.*","agent.*","system.*","message"]
   next: ["stdout"]
 
 output:
   id: stdout
-  plugin: stdout
+  type: stdout
   name: stdout
 ```
 

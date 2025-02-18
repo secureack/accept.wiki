@@ -2,7 +2,7 @@ Accept has two modes of operation, `accept` that is responsible for input to buf
 
 ## Examples
 
-`python3 run.py accept --log_level INFO --config config.d/beats/filebeat.yaml --pipeline beats --flush_threads 2`
+`python3 run.py accept --config config.d/beats/filebeat.yaml --pipeline beats --flush_threads 2`
 
 `python3 run.py process --config config.d/beats/filebeat.yam --cache 3c0cf9a6-a41f-451e-8c24-acba47576a9c.filebeat.beats.cache`
 
@@ -13,7 +13,7 @@ Global options available
 ### Logging
 Output log level
 
-`--log_level <INFO|WARNING|ERROR|DEBUG>`
+`--log_level <0-100>`
 
 ### Cache
 Sets the disk buffer cache location, defaults to working directory `cache`
