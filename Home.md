@@ -30,7 +30,11 @@ Default input config options
 | log_level| Input log level | Global |
 | flush_interval | Time interval before an open buffer is closed and flushed | 60 |
 | flush_every | Number of events before an open buffer is closed and flushed | 1000000 |
+| next_error | ID of next to run in the event of an expection | None |
 | next | List of IDs to process the event | None |
+
+
+*When 'next_error' property is not defined any exceptions during buffer flushing will crash the flush process causing it reattempt all events next time.*
 
 ### Processors
 
