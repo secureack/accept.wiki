@@ -1,11 +1,13 @@
 # Plugins
 
 Adding a new plugin must follow the standard directory layout
+```
 -> plugins
   -> <plugin_name>
     -> input
     -> processor 
     -> output
+```
 
 Within each folder input|processor|output you create a new python file with a name that is not already used by another plugin, and then inside that file a class is created with the same name.
 
