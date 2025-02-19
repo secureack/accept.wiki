@@ -8,5 +8,6 @@ By default log level is set to 6 meaning log levels >= 6 will be included in out
 
 ## Level 6
 
-| - | - | 
+| - | - | - |
+
 | `Execution time` | `runtime` | `stats` |
