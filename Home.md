@@ -17,6 +17,10 @@ Although many of the processors, and outputs, require the event to be in json fo
 
 ## Inputs, Processors, and Outputs
 
+At a high level inputs receive or collect events, commit to buffer and then flush the buffer which results in each event being sent onto the next processor or event which in turn does the same until it reaches the end or finds a processor without a next property. 
+
+*id can be number or text*
+
 ### Inputs
 
 Started by the main process `accept` inputs are the starting points for data ingestion, taking raw data feeds and committing them into disk buffers. Once a buffer is full the input spawns a new `process` process that executes the pipeline processing made up of processors and outputs.
