@@ -320,6 +320,48 @@ output:
   type: drop
 ```
 
+# KV
+
+## Processors
+
+### kv
+
+Converts events in key/value format i.e. `key=value key2=value2` to json
+
+```
+processor:
+  id: <id>
+  type: kv
+  separator: =
+  spaced: " "
+  support_quotes: false
+  typecast: true
+  next: []
+```
+
+*Examples*
+
+```
+key=value key2=value2
+
+processor:
+  ...
+  type: kv
+  separator: =
+  spaced: " "
+  typecast: true
+  ...
+
+{ "key" : "value", "key" : "value" }
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| separator | key/value separator | = |
+| spaced | Spacing between key/value | " " |
+| support_quotes | Enables key and values including the spaced, when enabled limits spaced to single charterers | False |
+| typecast | Typecasts values | True |
+
 # System
 
 ## Processors
@@ -496,7 +538,7 @@ output:
 
 # Beats
 
-## Input
+## Inputs
 
 Support for accepting input data filebeat, winlogbeat, metricbeat, and anyother beat agent that supports the lumberjack v2 protocol. Beats input includes options for enabling TLS, and mTLS.
 
@@ -533,7 +575,7 @@ Enabled when sslCertificate, sslPrivateKey, and sslClientCertificate properties 
 
 # Investigate
 
-## Output
+## Outputs
 
 Commits completed pipeline events to an external OpenSearch instance that is using A-Ops investigate. A-Ops investigate in conjunction with accept investigate automatically handles common issues associated with log management and OpenSearch strict typing.  
 
@@ -560,7 +602,7 @@ output:
 
 # OpenSearch
 
-## Output
+## Outputs
 
 Commits completed pipeline events to an external OpenSearch instance. 
 
@@ -584,9 +626,33 @@ output:
 | maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
 | maxFlushSize | Maximum size in bytes of the events to bulk insert | 50000000 |
 
+# mongodb
+
+## Outputs
+
+Outputs events to mongodb
+
+```
+output:
+  id: <id>
+  type: mongodb
+  connectionString: mongodb://127.0.0.1
+  database: test
+  collection: test
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| connectionString | Mongodb connection string | None |
+| database | Database to insert into | None |
+| collection | Collection to insert into | None |
+| autoUnflatten | Reverse any dot notation keys back into nested JSON | True |
+| maxEvents | Maximum number of events per insert, 0 for unlimited | 0 |
+| maxFlushSize | Maximum size in byes to insert | 50000000 |
+
 # TCP
 
-## Input
+## Inputs
 
 Support for accepting input data via a TCP socket i.e. syslog includes options for enabling TLS, and mTLS.
 
@@ -621,9 +687,28 @@ Enabled when both sslCertificate and sslPrivateKey properties are provided
 
 Enabled when sslCertificate, sslPrivateKey, and sslClientCertificate properties are provided. Optional sslClientCertificateSubject can be used to enforce subject name checking on the certificate presented by the client to the server.
 
+# Test
+
+## Inputs
+
+Loads events from a text file for testing pipelines
+
+```
+input:
+  id: <id>
+  type: test
+  path: /tmp/test.log
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| path | File path to the event log file | None |
+| loop | Enables looping over the input event file instead of being a one off | False |
+| loop_delay | When loop mode is enabled is the number of seconds to wait between loops | 5 |
+
 # UDP
 
-## Input
+## Inputs
 
 Support for accepting input data via UDP
 
