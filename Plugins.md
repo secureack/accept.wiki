@@ -370,6 +370,7 @@ output:
 | url | API endpoint to send the events | None |
 | verify | when using HTTPS enable verify of SSL certificates | True |
 | method | GET,POST,PUT |GET |
+| timeout | Request timeout in seconds | 60 |
 | bulk | When True events will be sent as a list of events | False |
 | bulk_max_events | Number of events to include in the list when using bulk, 0 for unlimited | 0 |
 | use_session | Enable to keep connections, cookies, and other session state between requests | False |
