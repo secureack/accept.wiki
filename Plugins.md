@@ -324,7 +324,7 @@ output:
 
 ## Inputs
 
-### httpWebHook
+### WebHook
 
 Accept incoming events over HTTP/S
 
@@ -353,7 +353,7 @@ input:
 ## Ouputs
 
 
-### httpRequest
+### Request
 
 Send event output to an API
 
@@ -682,7 +682,7 @@ output:
 | maxEvents | Maximum number of events to bulk insert, 0 for unlimited | 0 |
 | maxFlushSize | Maximum size in bytes of the events to bulk insert | 50000000 |
 
-# mongodb
+# Mongodb
 
 ## Outputs
 
