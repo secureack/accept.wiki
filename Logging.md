@@ -2,6 +2,8 @@ During troubleshooting it is often useful to identify key logs messages to suppo
 
 By default log level is set to 6 meaning log levels >= 6 will be included in output
 
+# Core
+
 ## Level 6
 
 | Name | Source | Type | Description | 
