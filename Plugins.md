@@ -320,6 +320,62 @@ output:
   type: drop
 ```
 
+# HTTP
+
+## Inputs
+
+### httpWebHook
+
+Accept incoming events over HTTP/S
+
+
+```
+input:
+  id: <id>
+  type: httpWebHook
+  bind_address: 0.0.0.0
+  bind_port: 8080
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| bind_address | Address to bind the web server socket to | 127.0.0.1 |
+| bind_port | TCP port to bind the web server socket to | 5656 |
+| ssl | Enable to enable SSL mode, when enabled certificate and private key MUST be provided | False |
+| ssl_certificate | Path to certificate | None |
+| ssl_private_key | Path to certificate private key | None |
+| ssl_private_key_password | Password for private key if required | None |
+| content_type | When 'json' payload body will be parsed as json supporting list of events; otherwise body will be split by new line per event | json |
+| authentication_parameter | Key/Value URL parameters that must match the request otherwise 403 is returned | None |
+| authentication_header | Header/Value that must be included and match in the request otherwise a 403 is retuned | None |
+
+
+## Ouputs
+
+
+### httpRequest
+
+Send event output to an API
+
+```
+output:
+  id: <id>
+  type: httpRequest
+  url: http://127.0.0.1/events
+  method: POST
+```
+
+| Name | Deception | Default |
+| - | - | - |
+| url | API endpoint to send the events | None |
+| verify | when using HTTPS enable verify of SSL certificates | True |
+| method | GET,POST,PUT |GET |
+| bulk | When True events will be sent as a list of events | False |
+| bulk_max_events | Number of events to include in the list when using bulk, 0 for unlimited | 0 |
+| use_session | Enable to keep connections, cookies, and other session state between requests | False |
+| headers | Optional headers to include in the request | {} |
+| status_code | Expected status code, otherwise an error is logged | 200 |
+
 # KV
 
 ## Processors
